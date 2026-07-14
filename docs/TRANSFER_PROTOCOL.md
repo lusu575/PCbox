@@ -14,7 +14,7 @@
 
 **状态**：0.0.1 实施契约  
 **实现**：`@pcbox/protocol`、`@pcbox/transfer-server`、手机box `HttpTransferClient`  
-**最后更新**：2026-07-12
+**最后更新**：2026-07-15
 
 ## 1. 范围与安全声明
 
@@ -69,6 +69,9 @@ sequenceDiagram
 - 手机 0.0.1 使用 Capacitor Preferences 保存凭据；加入原生安全存储前，设备备份/调试环境不视为高安全场景。
 - 除健康、配对和持票据预览外，所有数据端点必须有有效 Bearer 令牌。
 - Origin 使用精确白名单，禁止 `*`；未列出的 Origin 返回 403 且不发送 CORS 许可头。
+- Android WebView 发出带 `Access-Control-Request-Private-Network: true` 的局域网预检时，
+  仅已命中精确 Origin 白名单的预检响应返回 `Access-Control-Allow-Private-Network: true`；
+  该兼容响应不替代 Bearer 鉴权，也不得放宽 Origin。
 
 ## 4. HTTP 契约
 

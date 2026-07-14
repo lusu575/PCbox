@@ -1,6 +1,11 @@
 export const API_VERSION = "v1" as const;
 export const API_PREFIX = `/${API_VERSION}` as const;
 
+export const PRIVATE_NETWORK_ACCESS_HEADERS = {
+  request: "access-control-request-private-network",
+  response: "Access-Control-Allow-Private-Network",
+} as const;
+
 export const API_PATHS = {
   health: `${API_PREFIX}/health`,
   discovery: `${API_PREFIX}/discovery`,

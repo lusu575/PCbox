@@ -1,6 +1,6 @@
 {
   "name": "@pcbox/desktop",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "description": "PCbox Windows 本地工具集合与手机互传助手",
   "author": "PCbox",
   "private": true,

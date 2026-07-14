@@ -4,11 +4,19 @@ import {
   DiscoveryAdvertisementSchema,
   HealthResponseSchema,
   PairingRequestSchema,
+  PRIVATE_NETWORK_ACCESS_HEADERS,
   TextUploadSchema,
   TransferItemSchema,
 } from "../src/index.js";
 
 describe("v1 protocol schemas", () => {
+  it("publishes the private-LAN preflight header contract", () => {
+    expect(PRIVATE_NETWORK_ACCESS_HEADERS).toEqual({
+      request: "access-control-request-private-network",
+      response: "Access-Control-Allow-Private-Network",
+    });
+  });
+
   it("accepts only six-digit pairing codes and named devices", () => {
     expect(PairingRequestSchema.parse({ code: "012345", deviceName: "Phone Box" })).toEqual({
       code: "012345",

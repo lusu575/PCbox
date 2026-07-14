@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { PRIVATE_NETWORK_ACCESS_HEADERS } from "@pcbox/protocol";
 import { TransferError } from "./errors.js";
 
 export function applyCors(
@@ -19,5 +20,8 @@ export function applyCors(
     "Access-Control-Expose-Headers",
     "Content-Length, Content-Range, Accept-Ranges",
   );
-  response.setHeader("Vary", "Origin");
+  if (request.headers[PRIVATE_NETWORK_ACCESS_HEADERS.request] === "true") {
+    response.setHeader(PRIVATE_NETWORK_ACCESS_HEADERS.response, "true");
+  }
+  response.setHeader("Vary", "Origin, Access-Control-Request-Private-Network");
 }

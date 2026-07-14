@@ -69,12 +69,19 @@ describe("pairing and authorization", () => {
       expect(denied.status).toBe(403);
       expect(denied.headers.has("access-control-allow-origin")).toBe(false);
 
-      const preflight = await fetch(`${testServer.address.baseUrl}/v1/items`, {
+      const preflight = await fetch(`${testServer.address.baseUrl}/v1/pairings`, {
         method: "OPTIONS",
-        headers: { origin: "app://pcbox", "access-control-request-method": "GET" },
+        headers: {
+          origin: "app://pcbox",
+          "access-control-request-method": "POST",
+          "access-control-request-headers": "content-type",
+          "access-control-request-private-network": "true",
+        },
       });
       expect(preflight.status).toBe(204);
       expect(preflight.headers.get("access-control-allow-origin")).toBe("app://pcbox");
+      expect(preflight.headers.get("access-control-allow-private-network")).toBe("true");
+      expect(preflight.headers.get("vary")).toContain("Access-Control-Request-Private-Network");
     } finally {
       await testServer.close();
     }
