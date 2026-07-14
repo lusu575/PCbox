@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { cp, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ReadingSnapshot, ReadingVoice } from "../../shared/readingTypes";
-import { buildLegadoLink } from "./legadoLink";
+import { buildLegadoLink, buildLocalLegadoLink } from "./legadoLink";
 import {
   firstPrivateIpv4,
   LEGACY_READING_ROOT,
@@ -106,16 +106,15 @@ export class ReadingService {
           : "尚未迁移。请点击“迁移到 PCbox”，完成后旧应用将不再是运行依赖。",
       };
     try {
-      const [sourceVersion, health, voices, remoteInspection] = await Promise.all([
+      const [sourceVersion, health, voices, remoteInspection, accessToken] = await Promise.all([
         readFile(paths.version, "utf8").then((value) => value.trim()),
         this.#request("/health").then((value) => healthSchema.parse(value)),
         this.#request("/api/voices").then((value) => voicesSchema.parse(value)),
         this.#readRemoteState(),
+        readFile(paths.token, "utf8").then((value) => value.trim()),
       ]);
       const ip = firstPrivateIpv4();
-      const legadoUrl = ip
-        ? `http://${ip}:7865/legado/tts?stream=1&text={{java.encodeURI(speakText)}}`
-        : undefined;
+      const legadoUrl = ip ? buildLocalLegadoLink(`http://${ip}:7865`, accessToken) : undefined;
       return {
         ...base,
         sourceVersion,

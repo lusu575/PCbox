@@ -123,9 +123,10 @@ content 目录，图片缩略图也必须经本地 IPC 或短期预览票据读�
 
 PCbox 的 ReadingService 接收用户选择的旧应用根目录，调用其受控启动/停止入口并轮询健康端点。目标迁移会把 tool/data/model/voice/cache root 与端口改为显式注入；细节见 [READING_AI_TTS_MIGRATION.md](READING_AI_TTS_MIGRATION.md)。
 
-外网开源阅读只复制一条完整 URL。URL 中的 `key` 是从本机管理令牌派生的朗读专用能力，
-服务端只在 `/legado/tts` 验证它；管理 API 仍要求原始 Bearer 令牌。这样兼容开源阅读仅有
-URL 输入框的导入方式，同时避免把管理凭据或请求头配置交给用户复制。
+局域网与外网开源阅读链接都使用一条完整 URL。URL 中的 `key` 是从本机管理令牌派生的
+朗读专用能力，服务端只在 `/legado/tts` 验证它；管理 API 仍要求原始 Bearer 令牌。
+局域网链接生成器只接受 RFC1918 IPv4 和固定的 `7865` 端口，即使手机代理或网络层添加了
+转发标记，也不必回退到复制管理凭据或额外配置请求头。
 
 ## 5. 技术方案与替代方案
 
