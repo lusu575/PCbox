@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { bearer, pairDevice, startTestServer } from "./helpers.js";
 
 describe("pairing and authorization", () => {
-  it("rotates a six-digit code on schedule and immediately after successful pairing", async () => {
+  it("rotates a six-digit code on schedule", async () => {
     const testServer = await startTestServer({ pairingCodeTtlMs: 40 });
     try {
       const first = testServer.server.getPairingSnapshot();
@@ -13,10 +13,18 @@ describe("pairing and authorization", () => {
       await new Promise((resolve) => setTimeout(resolve, 60));
       const timed = testServer.server.getPairingSnapshot();
       expect(timed.code).not.toBe(first.code);
+    } finally {
+      await testServer.close();
+    }
+  });
 
+  it("rotates the code immediately after successful pairing", async () => {
+    const testServer = await startTestServer();
+    try {
+      const first = testServer.server.getPairingSnapshot();
       const paired = await pairDevice(testServer);
       expect(paired.token).toMatch(/^[A-Za-z0-9_-]{40,}$/u);
-      expect(testServer.server.getPairingSnapshot().code).not.toBe(timed.code);
+      expect(testServer.server.getPairingSnapshot().code).not.toBe(first.code);
     } finally {
       await testServer.close();
     }
