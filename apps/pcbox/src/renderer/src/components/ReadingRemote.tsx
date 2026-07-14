@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReadingSnapshot } from "../../../shared/readingTypes";
 
 export function ReadingRemote({
@@ -12,6 +12,7 @@ export function ReadingRemote({
   const [hostname, setHostname] = useState("");
   const [token, setToken] = useState("");
   const [notice, setNotice] = useState("");
+  const [legadoUrl, setLegadoUrl] = useState("");
   const run = async (task: () => Promise<unknown>, message: string) => {
     setBusy(true);
     setNotice("");
@@ -26,6 +27,29 @@ export function ReadingRemote({
     }
   };
   const remoteReady = snapshot?.remote?.verified === true;
+  const remoteBaseUrl = snapshot?.remote?.baseUrl;
+  useEffect(() => {
+    let active = true;
+    if (!remoteReady) {
+      setLegadoUrl("");
+      return () => {
+        active = false;
+      };
+    }
+    void window.pcbox.reading
+      .legadoUrl()
+      .then((value) => {
+        if (active) setLegadoUrl(value);
+      })
+      .catch((error) => {
+        if (!active) return;
+        setLegadoUrl("");
+        setNotice(error instanceof Error ? error.message : "外网朗读链接读取失败。");
+      });
+    return () => {
+      active = false;
+    };
+  }, [remoteReady, remoteBaseUrl]);
   const startAndCopy = async () => {
     await window.pcbox.reading.startRemote("temporary");
     await window.pcbox.reading.copyLegadoUrl();
@@ -75,6 +99,22 @@ export function ReadingRemote({
           停止外网
         </button>
       </div>
+      {remoteReady ? (
+        <div className="remote-legado-link">
+          <label htmlFor="reading-legado-url">
+            <strong>开源阅读 URL</strong>
+            <small>整条复制到“朗读引擎 → url”，其他输入框保持为空。</small>
+          </label>
+          <textarea
+            id="reading-legado-url"
+            aria-label="开源阅读外网朗读 URL"
+            readOnly
+            rows={3}
+            value={legadoUrl || "正在读取已验证链接…"}
+            onFocus={(event) => event.currentTarget.select()}
+          />
+        </div>
+      ) : null}
       {snapshot?.remote ? (
         <details className="remote-technical">
           <summary>技术信息（这里的域名不需要复制）</summary>

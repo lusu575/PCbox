@@ -34,6 +34,33 @@
 .remote-notice {
   margin-top: 12px;
 }
+.remote-legado-link {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary) 5%, var(--surface-raised));
+}
+.remote-legado-link label {
+  display: grid;
+  gap: 4px;
+}
+.remote-legado-link small {
+  color: var(--ink-muted);
+}
+.remote-legado-link textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-strong);
+  font: 11px / 1.5 var(--font-mono);
+  word-break: break-all;
+}
 .remote-warning {
   margin-top: 12px;
   padding: 10px 12px;

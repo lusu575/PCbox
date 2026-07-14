@@ -117,4 +117,23 @@ describe("HttpTransferClient", () => {
     expect(normalizeBaseUrl("http://pcbox.local:47632")).toBe("http://pcbox.local:47632");
     expect(() => normalizeBaseUrl("http://example.com")).toThrow("同一局域网");
   });
+
+  it("explains a blocked LAN request and succeeds when the user retries", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ token: "device-token", deviceId: "phone-1" }), {
+          status: 201,
+        }),
+      );
+
+    await expect(HttpTransferClient.pair("192.168.1.9:47632", "654321")).rejects.toThrow(
+      "无法连接 PCbox",
+    );
+    await expect(HttpTransferClient.pair("192.168.1.9:47632", "654321")).resolves.toMatchObject({
+      token: "device-token",
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
 });

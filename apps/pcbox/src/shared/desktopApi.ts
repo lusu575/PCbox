@@ -32,6 +32,7 @@ export interface DesktopApi {
     startRemote(mode: "temporary" | "fixed"): Promise<void>;
     stopRemote(): Promise<void>;
     configureFixedRemote(hostname: string, token: string): Promise<void>;
+    legadoUrl(): Promise<string>;
     copyLegadoUrl(): Promise<void>;
   };
 }

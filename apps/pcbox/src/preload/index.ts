@@ -28,6 +28,7 @@ const api: DesktopApi = {
     stopRemote: () => ipcRenderer.invoke("reading:stop-remote"),
     configureFixedRemote: (hostname, token) =>
       ipcRenderer.invoke("reading:configure-fixed-remote", hostname, token),
+    legadoUrl: () => ipcRenderer.invoke("reading:legado-url"),
     copyLegadoUrl: () => ipcRenderer.invoke("reading:copy-legado-url"),
   },
 };

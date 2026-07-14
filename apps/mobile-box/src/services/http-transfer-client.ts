@@ -22,7 +22,7 @@ export class HttpTransferClient {
       code,
       deviceName: "手机box",
     } satisfies PairingRequest;
-    const response = await fetch(`${baseUrl}${API_PATHS.pairings}`, {
+    const response = await pcboxFetch(`${baseUrl}${API_PATHS.pairings}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -44,7 +44,7 @@ export class HttpTransferClient {
   }
 
   async listTransfers(signal?: AbortSignal): Promise<TransferRecord[]> {
-    const response = await fetch(this.url(API_PATHS.items), {
+    const response = await pcboxFetch(this.url(API_PATHS.items), {
       headers: this.headers(),
       signal,
     });
@@ -59,7 +59,7 @@ export class HttpTransferClient {
   async uploadFiles(files: File[]): Promise<void> {
     for (const file of files) {
       const uploadPath = `${API_PATHS.fileItems}?name=${encodeURIComponent(file.name)}`;
-      const response = await fetch(this.url(uploadPath), {
+      const response = await pcboxFetch(this.url(uploadPath), {
         method: "POST",
         headers: { ...this.headers(), "Content-Type": file.type || "application/octet-stream" },
         body: file,
@@ -70,7 +70,7 @@ export class HttpTransferClient {
 
   async loadPreviewBlob(item: TransferRecord): Promise<Blob> {
     const ticket = await this.createPreviewTicket(item);
-    const response = await fetch(this.url(ticket.url));
+    const response = await pcboxFetch(this.url(ticket.url));
     await ensureOk(response);
     return response.blob();
   }
@@ -80,7 +80,7 @@ export class HttpTransferClient {
   }
 
   private async createPreviewTicket(item: TransferRecord): Promise<PreviewTicket> {
-    const ticketResponse = await fetch(this.url(itemPreviewTicketsPath(item.id)), {
+    const ticketResponse = await pcboxFetch(this.url(itemPreviewTicketsPath(item.id)), {
       method: "POST",
       headers: this.headers(),
     });
@@ -97,7 +97,7 @@ export class HttpTransferClient {
   }
 
   private async sendJson(path: string, body: unknown): Promise<void> {
-    const response = await fetch(this.url(path), {
+    const response = await pcboxFetch(this.url(path), {
       method: "POST",
       headers: { ...this.headers(), "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -182,4 +182,19 @@ async function ensureOk(response: Response): Promise<void> {
   if (response.ok) return;
   const detail = await response.text().catch(() => "");
   throw new Error(detail || `请求失败（${response.status}）`);
+}
+
+async function pcboxFetch(input: string, init?: RequestInit): Promise<Response> {
+  try {
+    return await fetch(input, init);
+  } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") throw error;
+    if (error instanceof TypeError) {
+      throw new Error(
+        "无法连接 PCbox。请确认电脑端正在运行、手机和电脑位于同一局域网，并允许 Windows 的专用网络访问。",
+        { cause: error },
+      );
+    }
+    throw error;
+  }
 }
