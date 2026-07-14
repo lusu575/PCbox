@@ -1,0 +1,24 @@
+appId: com.pcbox.desktop
+productName: PCbox
+copyright: Copyright © 2026 PCbox
+asar: true
+directories:
+  output: release/${version}
+files:
+  - out/**/*
+  - package.json
+afterPack: scripts/after-pack.cjs
+win:
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: PCbox-${version}-Setup.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: PCbox

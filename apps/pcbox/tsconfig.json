@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "electron-vite/node", "vite/client", "vitest/globals"]
+  },
+  "include": ["electron.vite.config.ts", "src", "tests"]
+}

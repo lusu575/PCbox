@@ -1,0 +1,63 @@
+@media (min-width: 760px) {
+  .screen-content {
+    padding-left: var(--m-space-5);
+    padding-right: var(--m-space-5);
+  }
+  .workspace-grid {
+    grid-template-columns: minmax(320px, 0.85fr) minmax(380px, 1.15fr);
+  }
+  .composer {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 0.8fr);
+  }
+  .composer .section-heading {
+    grid-column: 1 / -1;
+  }
+  .composer .action-row {
+    align-content: end;
+    grid-template-columns: 1fr 1fr;
+    min-width: 0;
+  }
+  .history,
+  .preview {
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 400px) {
+  .composer .action-row {
+    grid-template-columns: 1fr;
+  }
+  .status-dot {
+    display: none;
+  }
+  .transfer-item {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .top-app-bar p {
+    display: none;
+  }
+  .mobile-hero {
+    align-items: flex-start;
+  }
+  .mobile-hero h2 {
+    font-size: 28px;
+  }
+  .hero-signal {
+    padding-inline: 10px;
+  }
+  .nav-future {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+  }
+  .spinner {
+    animation-duration: 1.8s;
+  }
+}

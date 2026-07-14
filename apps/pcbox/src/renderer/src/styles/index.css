@@ -1,0 +1,15 @@
+@import "./base.css";
+@import "./shell.css";
+@import "./dashboard.css";
+@import "./transfer.css";
+@import "./reading.css";
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition: none;
+    animation: none;
+  }
+}

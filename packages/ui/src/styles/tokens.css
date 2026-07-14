@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light dark;
+  --font-body: "MiSans", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", monospace;
+  --ink-strong: #17211d;
+  --ink: #3e4a45;
+  --ink-muted: #747f7a;
+  --canvas: #f3eee3;
+  --surface: #fffaf0;
+  --surface-raised: #ffffff;
+  --rail: #062d27;
+  --rail-soft: #10463c;
+  --line: #d9d2c5;
+  --primary: #c7470d;
+  --primary-deep: #942a04;
+  --signal: #a9da16;
+  --good: #168568;
+  --warning: #b66a15;
+  --danger: #b93636;
+  --shadow-1: 0 10px 30px rgba(26, 36, 33, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink-strong: #f4f2e8;
+    --ink: #c5ccc8;
+    --ink-muted: #8f9b97;
+    --canvas: #101715;
+    --surface: #18211f;
+    --surface-raised: #202b28;
+    --line: #35413e;
+    --rail: #0a100f;
+    --rail-soft: #1d2926;
+    --primary: #ff7048;
+    --primary-deep: #ff997c;
+    --signal: #b8e84e;
+    --shadow-1: 0 12px 36px rgba(0, 0, 0, 0.28);
+  }
+}

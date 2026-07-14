@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Protocol v1 compatibility: the PC transfer server currently uses HTTP on the
+  private LAN. Android network-security XML cannot express RFC1918 CIDR ranges,
+  so endpoint validation remains an application-layer responsibility. Remove
+  this exception when the PC endpoint moves to certificate-pinned HTTPS.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

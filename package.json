@@ -1,0 +1,28 @@
+{
+  "name": "pcbox-workspace",
+  "version": "0.0.7",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @pcbox/desktop dev",
+    "dev:mobile": "pnpm --filter @pcbox/mobile-box dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "lint": "biome check .",
+    "check": "pnpm version:check && pnpm typecheck && pnpm test && pnpm build",
+    "version:check": "node scripts/version-check.mjs",
+    "version:bump": "node scripts/version-bump.mjs",
+    "android:sync": "pnpm --filter @pcbox/mobile-box cap:sync",
+    "package:windows": "pnpm --filter @pcbox/desktop package"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  }
+}

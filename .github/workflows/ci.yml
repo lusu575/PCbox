@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  governance:
+    name: 版本与文档治理
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 配置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: 静态版本校验
+        run: node scripts/version-check.mjs
+
+      - name: 相对基线校验交付版本
+        shell: bash
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
+        run: |
+          BASE="$PR_BASE"
+          if [ -z "$BASE" ]; then
+            BASE="$PUSH_BASE"
+          fi
+
+          if [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]]; then
+            echo "没有可比较的基线，仅执行静态校验。"
+          elif git cat-file -e "$BASE:VERSION" 2>/dev/null; then
+            node scripts/version-check.mjs --base "$BASE"
+          else
+            echo "基线尚无 VERSION，仅执行静态校验。"
+          fi
+
+      - name: 启用 pnpm
+        if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
+        run: corepack enable
+
+      - name: 安装锁定依赖
+        if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
+        run: pnpm install --frozen-lockfile
+
+      - name: 工作区检查
+        if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
+        run: pnpm check
+
+      - name: 提示缺少统一锁文件
+        if: ${{ hashFiles('pnpm-lock.yaml') == '' }}
+        run: echo "尚无根 pnpm-lock.yaml；当前只执行治理校验。提交统一锁文件后 CI 会自动运行完整工作区检查。"

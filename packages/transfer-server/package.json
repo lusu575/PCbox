@@ -1,0 +1,34 @@
+{
+  "name": "@pcbox/transfer-server",
+  "version": "0.0.7",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepare": "pnpm run build",
+    "prebuild": "pnpm --dir ../protocol run build",
+    "build": "tsc -p tsconfig.json",
+    "pretypecheck": "pnpm --dir ../protocol run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@pcbox/protocol": "file:../protocol",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  }
+}

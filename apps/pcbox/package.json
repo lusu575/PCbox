@@ -1,0 +1,37 @@
+{
+  "name": "@pcbox/desktop",
+  "version": "0.0.7",
+  "description": "PCbox Windows 本地工具集合与手机互传助手",
+  "author": "PCbox",
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "predev": "pnpm --dir ../.. --filter @pcbox/protocol build && pnpm --dir ../.. --filter @pcbox/transfer-server build",
+    "dev": "electron-vite dev",
+    "prebuild": "pnpm --dir ../.. --filter @pcbox/protocol build && pnpm --dir ../.. --filter @pcbox/transfer-server build",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "package": "pnpm --dir ../.. build && electron-builder --win nsis",
+    "package:dir": "pnpm --dir ../.. build && electron-builder --dir"
+  },
+  "devDependencies": {
+    "@pcbox/protocol": "workspace:*",
+    "@pcbox/transfer-server": "workspace:*",
+    "@pcbox/ui": "workspace:*",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "latest",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "electron-vite": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "latest",
+    "zod": "latest"
+  }
+}
