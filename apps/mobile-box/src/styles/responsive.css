@@ -9,6 +9,9 @@
   .composer {
     grid-template-columns: minmax(0, 1fr) minmax(340px, 0.8fr);
   }
+  .chat-composer {
+    grid-template-columns: 46px minmax(0, 1fr) 46px;
+  }
   .composer .section-heading {
     grid-column: 1 / -1;
   }

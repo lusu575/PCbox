@@ -15,33 +15,41 @@ export function TransferComposer({ busy, onText, onFiles }: TransferComposerProp
     setText("");
   };
   return (
-    <section className="transfer-composer">
-      <label htmlFor="handoff-text">发送文字到手机box</label>
+    <section className="transfer-composer" aria-label="发送消息">
+      <button
+        className="chat-attach-button"
+        type="button"
+        disabled={busy}
+        onClick={onFiles}
+        aria-label="发送文件、图片或视频"
+        title="发送文件、图片或视频"
+      >
+        ＋
+      </button>
       <textarea
         id="handoff-text"
+        aria-label="消息内容"
         value={text}
         onChange={(event) => setText(event.target.value)}
-        placeholder="粘贴网址、代码片段、备忘文字…"
+        onKeyDown={(event) => {
+          if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            void submit();
+          }
+        }}
+        placeholder="发消息到手机box…"
+        rows={1}
         maxLength={1_048_576}
       />
-      <div>
-        <button
-          className="button button--secondary"
-          type="button"
-          disabled={busy}
-          onClick={onFiles}
-        >
-          ＋ 选择文件
-        </button>
-        <button
-          className="button button--primary"
-          type="button"
-          disabled={busy || !text.trim()}
-          onClick={() => void submit()}
-        >
-          发送文字 →
-        </button>
-      </div>
+      <button
+        className="chat-send-button"
+        type="button"
+        disabled={busy || !text.trim()}
+        onClick={() => void submit()}
+        aria-label="发送文字"
+      >
+        ↑
+      </button>
     </section>
   );
 }

@@ -11,6 +11,7 @@ describe("transfer items", () => {
     try {
       const text = await testServer.server.addText("电脑上的文字");
       expect(text.sender).toBe("Test PC");
+      expect(text.textPreview).toBe("电脑上的文字");
       expect(text.sha256).toBe(createHash("sha256").update("电脑上的文字").digest("hex"));
 
       const source = join(testServer.storageDir, "source.pdf");
@@ -68,7 +69,10 @@ describe("transfer items", () => {
         body: JSON.stringify({ text: "phone text" }),
       });
       expect(textResponse.status).toBe(201);
-      expect(((await textResponse.json()) as TransferItem).sender).toBe("Phone Sender");
+      expect(await textResponse.json()).toMatchObject({
+        sender: "Phone Sender",
+        textPreview: "phone text",
+      });
 
       const listingResponse = await fetch(`${testServer.address.baseUrl}/v1/items`, {
         headers: bearer(paired.token),

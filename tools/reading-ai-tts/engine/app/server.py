@@ -544,6 +544,14 @@ class ServerRuntimeAdapter:
     def require_token(self, authorization: str | None) -> None:
         _require_token(authorization)
 
+    def require_legado_link(self, link_token: str | None) -> None:
+        if _auth is None:
+            raise HTTPException(status_code=401, detail="Access token is not configured")
+        try:
+            _auth.require_legado_link(link_token)
+        except AuthenticationError as exc:
+            raise HTTPException(status_code=401, detail=str(exc)) from exc
+
     def health_payload(self) -> dict[str, object]:
         state, ready, missing = _health_state()
         with _voice_lock:

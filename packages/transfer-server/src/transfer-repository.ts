@@ -55,6 +55,7 @@ export class TransferRepository {
       "text",
       this.maxTextBytes,
       "text_too_large",
+      text.slice(0, 500),
     );
   }
 
@@ -143,6 +144,7 @@ export class TransferRepository {
     kind: "text" | "file",
     maxBytes: number,
     tooLargeCode: string,
+    textPreview?: string,
   ): Promise<TransferItem> {
     await this.initialize();
     const stored = await this.content.ingest(source, maxBytes, tooLargeCode);
@@ -152,6 +154,7 @@ export class TransferRepository {
       name: sanitizeFilename(name),
       contentType,
       sender: sanitizeSender(sender),
+      ...(textPreview === undefined ? {} : { textPreview }),
       size: stored.size,
       sha256: stored.sha256,
       createdAt: new Date().toISOString(),

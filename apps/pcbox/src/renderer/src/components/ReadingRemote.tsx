@@ -28,7 +28,7 @@ export function ReadingRemote({
   const remoteReady = snapshot?.remote?.verified === true;
   const startAndCopy = async () => {
     await window.pcbox.reading.startRemote("temporary");
-    await window.pcbox.reading.copyLegadoConfig();
+    await window.pcbox.reading.copyLegadoUrl();
   };
   return (
     <section className="reading-remote surface-card">
@@ -36,7 +36,7 @@ export function ReadingRemote({
         <span className="panel-number">04</span>
         <strong>手机外网朗读</strong>
       </header>
-      <p>不需要挑选 URL。点击下面唯一的导入按钮，再到手机“开源阅读 → 朗读引擎 → 导入”粘贴。</p>
+      <p>这里只复制一条链接。点击按钮后，直接粘贴到手机朗读引擎的“url”输入框。</p>
       {snapshot?.remoteIssue ? (
         <p className="remote-warning" role="alert">
           {snapshot.remoteIssue}
@@ -49,19 +49,19 @@ export function ReadingRemote({
           disabled={busy || (!remoteReady && !snapshot?.health?.ready)}
           onClick={() =>
             void run(
-              remoteReady ? window.pcbox.reading.copyLegadoConfig : startAndCopy,
-              "完整外网配置已复制。现在到手机开源阅读的朗读引擎页面导入并粘贴。",
+              remoteReady ? window.pcbox.reading.copyLegadoUrl : startAndCopy,
+              "外网朗读链接已复制。只粘贴到手机朗读引擎的 url 输入框即可。",
             )
           }
         >
-          {remoteReady ? "一键复制外网导入配置（点这个）" : "生成临时外网并复制导入配置"}
+          {remoteReady ? "复制唯一外网朗读链接" : "生成并复制唯一外网朗读链接"}
         </button>
         {remoteReady ? (
           <button
             className="button button--secondary"
             type="button"
             disabled={busy}
-            onClick={() => void run(startAndCopy, "新的临时外网已验证，完整导入配置也已复制。")}
+            onClick={() => void run(startAndCopy, "新的外网朗读链接已验证并复制。")}
           >
             重新生成临时链接
           </button>

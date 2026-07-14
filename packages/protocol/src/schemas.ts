@@ -22,6 +22,7 @@ export const TransferItemSchema = z
     name: nonBlankName,
     contentType: z.string().trim().min(1).max(255),
     sender: nonBlankName,
+    textPreview: z.string().max(500).optional(),
     size: z.number().int().nonnegative().safe(),
     sha256: z.string().regex(/^[a-f0-9]{64}$/u),
     createdAt: z.string().datetime(),

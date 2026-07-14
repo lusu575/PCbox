@@ -43,6 +43,17 @@ describe("HttpTransferClient", () => {
               sha256: "a".repeat(64),
               createdAt: "2026-07-12T00:00:00Z",
             },
+            {
+              id: "t-2",
+              kind: "text",
+              name: "message.txt",
+              contentType: "text/plain; charset=utf-8",
+              sender: "手机box",
+              textPreview: "聊天正文",
+              size: 12,
+              sha256: "b".repeat(64),
+              createdAt: "2026-07-12T00:01:00Z",
+            },
           ],
         }),
         { status: 200 },
@@ -60,6 +71,11 @@ describe("HttpTransferClient", () => {
         name: "照片.jpg",
         direction: "incoming",
         status: "completed",
+      }),
+      expect.objectContaining({
+        id: "t-2",
+        direction: "outgoing",
+        text: "聊天正文",
       }),
     ]);
     expect(fetchMock).toHaveBeenCalledWith(

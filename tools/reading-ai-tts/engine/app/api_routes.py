@@ -48,6 +48,7 @@ class RuntimeServices(Protocol):
     stream_default: bool
 
     def require_token(self, authorization: str | None) -> None: ...
+    def require_legado_link(self, link_token: str | None) -> None: ...
     def health_payload(self) -> dict[str, object]: ...
     def settings(self) -> dict[str, Any]: ...
     def update_settings(self, changes: dict[str, Any]) -> dict[str, Any]: ...
@@ -139,9 +140,17 @@ def register_routes(app: FastAPI, services: RuntimeServices) -> None:
     def _require_token(authorization: str | None) -> None:
         services.require_token(authorization)
 
-    def _require_read_access(request: Request, authorization: str | None) -> None:
-        if not is_direct_lan_request(request):
-            _require_token(authorization)
+    def _require_read_access(
+        request: Request,
+        authorization: str | None,
+        legado_link_token: str | None = None,
+    ) -> None:
+        if is_direct_lan_request(request):
+            return
+        if legado_link_token:
+            services.require_legado_link(legado_link_token)
+            return
+        _require_token(authorization)
 
     @app.get("/health")
     def health(
@@ -272,9 +281,10 @@ def register_routes(app: FastAPI, services: RuntimeServices) -> None:
         text: str = "",
         speakText: str = "",
         stream: int | None = Query(default=None, ge=0, le=1),
+        key: str | None = Query(default=None, min_length=43, max_length=43),
         authorization: str | None = Header(default=None),
     ):
-        _require_read_access(request, authorization)
+        _require_read_access(request, authorization, key)
         requested_text = text or speakText
         if request.method == "POST":
             try:

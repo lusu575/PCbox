@@ -131,7 +131,7 @@ if (!$audioVerified) {
   throw "The public tunnel health check passed, but a real WAV request failed."
 }
 
-$legadoUrl = "$remoteBase/legado/tts?stream=1&text={{java.encodeURI(speakText)}}"
+$legadoUrl = Get-ReadingTtsLegadoUrl -BaseUrl $remoteBase -AccessToken $accessToken
 $state = [ordered]@{
   mode = "fixed"
   baseUrl = $remoteBase
@@ -155,7 +155,7 @@ $legadoUrl
 Content-Type:
 audio/wav
 
-Authorization must be sent as a Bearer request header by Legado.
+Paste this single URL into Legado's url field. No request header is required.
 This URL stays the same after PC or tunnel restarts.
 "@
 Write-ReadingTtsPrivateTextFile -Path $RemoteInfoFile -Value $info -Encoding UTF8

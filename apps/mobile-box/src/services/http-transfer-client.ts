@@ -163,6 +163,7 @@ function normalizeTransfer(item: TransferItem): TransferRecord {
     size: typeof raw.size === "number" ? raw.size : 0,
     mimeType: stringValue(raw.contentType) || "application/octet-stream",
     createdAt: stringValue(raw.createdAt) || new Date().toISOString(),
+    text: raw.kind === "text" ? stringValue(raw.textPreview) : undefined,
   };
 }
 

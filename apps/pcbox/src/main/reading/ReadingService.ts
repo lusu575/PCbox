@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { cp, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ReadingSnapshot, ReadingVoice } from "../../shared/readingTypes";
+import { buildLegadoLink } from "./legadoLink";
 import {
   firstPrivateIpv4,
   LEGACY_READING_ROOT,
@@ -200,27 +201,14 @@ export class ReadingService {
     });
   }
 
-  async legadoConfig(): Promise<string> {
+  async legadoUrl(): Promise<string> {
     const inspection = await this.#readRemoteState();
     const state = inspection.remote;
     if (!state?.verified) throw new Error(inspection.issue ?? "请先启动并验证外网通道。");
     const token = await readFile(requiredReadingPaths(this.#root).token, "utf8").then((value) =>
       value.trim(),
     );
-    const now = Date.now();
-    return JSON.stringify({
-      concurrentRate: "0",
-      contentType: "audio/wav",
-      enabledCookieJar: false,
-      header: JSON.stringify({ Authorization: `Bearer ${token}` }),
-      id: now,
-      lastUpdateTime: now,
-      loginCheckJs: "",
-      loginUi: "",
-      loginUrl: "",
-      name: `PCbox-AI朗读-${state.mode === "fixed" ? "固定外网" : "临时外网"}`,
-      url: `${state.baseUrl}/legado/tts?stream=1&text={{java.encodeURI(speakText)}}`,
-    });
+    return buildLegadoLink(state.baseUrl, token);
   }
 
   async #request(path: string, method = "GET", body?: object): Promise<unknown> {

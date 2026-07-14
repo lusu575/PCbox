@@ -79,21 +79,21 @@ export function TransferTool() {
           <PairingPanel bootstrap={bootstrap} />
         </aside>
         <section className="transfer-center">
-          <TransferComposer
-            busy={busy}
-            onText={(text) => run(() => window.pcbox.transfer.addText(text), "文字已放入互传箱。")}
-            onFiles={() => run(() => window.pcbox.transfer.chooseFiles(), "文件已放入互传箱。")}
-          />
-          <header className="section-heading">
+          <header className="chat-conversation-header">
             <div>
-              <strong>最近互传</strong>
-              <small>{items.length} 条记录</small>
+              <strong>PCbox ↔ 手机box</strong>
+              <small>同一路由器 · {items.length} 条消息</small>
             </div>
             <button type="button" onClick={() => void refresh()}>
               刷新
             </button>
           </header>
           <TransferList items={items} selectedId={selected?.id} onSelect={setSelected} />
+          <TransferComposer
+            busy={busy}
+            onText={(text) => run(() => window.pcbox.transfer.addText(text), "文字已发送。")}
+            onFiles={() => run(() => window.pcbox.transfer.chooseFiles(), "文件已发送。")}
+          />
         </section>
         <aside className="preview-column">
           <PreviewPane source={preview} />

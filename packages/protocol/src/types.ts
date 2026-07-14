@@ -6,6 +6,7 @@ export interface TransferItem {
   readonly name: string;
   readonly contentType: string;
   readonly sender: string;
+  readonly textPreview?: string;
   readonly size: number;
   readonly sha256: string;
   readonly createdAt: string;

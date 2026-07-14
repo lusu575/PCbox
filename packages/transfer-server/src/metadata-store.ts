@@ -49,7 +49,20 @@ export class MetadataStore {
         readJsonFile(this.#itemsPath),
         readJsonFile(this.#devicesPath),
       ]);
-      for (const item of ItemsSchema.parse(items ?? [])) this.#items.set(item.id, item);
+      for (const item of ItemsSchema.parse(items ?? [])) {
+        const normalized: TransferItem = {
+          id: item.id,
+          kind: item.kind,
+          name: item.name,
+          contentType: item.contentType,
+          sender: item.sender,
+          ...(item.textPreview === undefined ? {} : { textPreview: item.textPreview }),
+          size: item.size,
+          sha256: item.sha256,
+          createdAt: item.createdAt,
+        };
+        this.#items.set(normalized.id, normalized);
+      }
       for (const device of DevicesSchema.parse(devices ?? [])) this.#devices.set(device.id, device);
     } catch {
       throw new TransferError(500, "storage_corrupt", "Transfer metadata is invalid or unreadable");

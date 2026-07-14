@@ -56,7 +56,7 @@ export function useTransferAssistant() {
       if (!client) return;
       try {
         const nextItems = await client.listTransfers(signal);
-        setItems(nextItems);
+        setItems([...nextItems].sort((a, b) => a.createdAt.localeCompare(b.createdAt)));
         setSelectedId((current) =>
           current && nextItems.some((item) => item.id === current)
             ? current

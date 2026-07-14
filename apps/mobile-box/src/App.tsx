@@ -67,24 +67,29 @@ export default function App() {
               </button>
             </section>
 
-            <TransferComposer
-              disabled={!isOnline || Boolean(transfer.busy)}
-              onSendFiles={transfer.sendFiles}
-              onSendText={transfer.sendText}
-            />
             <div className="workspace-grid">
-              <TransferList
-                items={transfer.items}
-                onSelect={transfer.select}
-                selectedId={transfer.selected?.id}
-              />
-              <PreviewPane
-                busy={Boolean(transfer.busy)}
-                item={transfer.selected}
-                getMediaUrl={transfer.getPreviewUrl}
-                loadBlob={transfer.loadPreviewBlob}
-                onDownload={transfer.download}
-              />
+              <section className="chat-panel surface-card" aria-label="与 PCbox 互传">
+                <TransferList
+                  items={transfer.items}
+                  onSelect={transfer.select}
+                  selectedId={transfer.selected?.id}
+                  getMediaUrl={transfer.getPreviewUrl}
+                />
+                <TransferComposer
+                  disabled={!isOnline || Boolean(transfer.busy)}
+                  onSendFiles={transfer.sendFiles}
+                  onSendText={transfer.sendText}
+                />
+              </section>
+              {transfer.selected ? (
+                <PreviewPane
+                  busy={Boolean(transfer.busy)}
+                  item={transfer.selected}
+                  getMediaUrl={transfer.getPreviewUrl}
+                  loadBlob={transfer.loadPreviewBlob}
+                  onDownload={transfer.download}
+                />
+              ) : null}
             </div>
           </>
         )}

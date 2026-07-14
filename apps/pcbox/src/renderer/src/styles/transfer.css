@@ -106,79 +106,161 @@
   min-width: 0;
   min-height: 0;
   flex-direction: column;
-  padding: 18px;
+  padding: 0;
   border-right: 1px solid var(--line);
 }
 .transfer-composer {
-  padding: 15px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 10px;
+  align-items: end;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
   background: var(--surface-raised);
-}
-.transfer-composer label {
-  display: block;
-  margin-bottom: 9px;
-  color: var(--ink-strong);
-  font-weight: 700;
 }
 .transfer-composer textarea {
   width: 100%;
-  min-height: 72px;
-  resize: vertical;
+  min-height: 44px;
+  max-height: 120px;
+  resize: none;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1.45;
+  padding: 11px 16px;
+}
+.chat-attach-button,
+.chat-send-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 23px;
+  font-weight: 800;
+}
+.chat-attach-button {
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--line);
+}
+.chat-send-button {
+  background: var(--primary);
+  color: #fff;
+}
+.chat-conversation-header {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.chat-conversation-header div {
+  display: grid;
+  gap: 3px;
+}
+.chat-conversation-header small {
+  color: var(--ink-muted);
+}
+.chat-conversation-header button {
   border: 0;
   background: transparent;
-  color: var(--ink);
-  line-height: 1.55;
-}
-.transfer-composer > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
+  color: var(--primary);
+  cursor: pointer;
 }
 .transfer-list {
   min-height: 0;
   flex: 1;
   overflow: auto;
 }
-.transfer-row {
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 18px;
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      color-mix(in srgb, var(--signal) 5%, transparent),
+      transparent 34%
+    ),
+    var(--surface);
+}
+.chat-message {
   display: grid;
-  width: 100%;
-  min-height: 66px;
-  grid-template-columns: 42px minmax(0, 1fr) auto;
-  gap: 11px;
-  align-items: center;
-  padding: 9px 8px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: transparent;
+  max-width: min(78%, 520px);
+  gap: 4px;
+}
+.chat-message.is-incoming {
+  align-self: flex-start;
+  justify-items: start;
+}
+.chat-message.is-outgoing {
+  align-self: flex-end;
+  justify-items: end;
+}
+.chat-sender,
+.chat-meta {
+  padding-inline: 5px;
+  color: var(--ink-muted);
+  font-size: 10px;
+}
+.chat-bubble {
+  max-width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px 18px 18px 18px;
+  background: var(--surface-raised);
+  color: var(--ink-strong);
   text-align: left;
   cursor: pointer;
+  box-shadow: 0 8px 22px rgba(27, 36, 33, 0.08);
 }
-.transfer-row:hover,
-.transfer-row.is-selected {
-  border-color: var(--line);
-  background: var(--surface-raised);
+.is-outgoing .chat-bubble {
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--line));
+  border-radius: 18px 7px 18px 18px;
+  background: color-mix(in srgb, var(--primary) 14%, var(--surface-raised));
 }
-.transfer-row.is-selected {
-  box-shadow: inset 3px 0 var(--primary);
+.chat-bubble.is-selected {
+  outline: 2px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  outline-offset: 2px;
 }
-.transfer-row__body {
+.chat-text {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.chat-file {
+  display: grid;
+  min-width: 210px;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+.chat-file > img {
+  width: min(320px, 52vw);
+  max-height: 220px;
+  grid-column: 1 / -1;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.chat-file > span:last-child {
   display: grid;
   min-width: 0;
-  gap: 5px;
+  gap: 3px;
 }
-.transfer-row__body strong {
+.chat-file strong {
   overflow: hidden;
-  color: var(--ink-strong);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.transfer-row__body small,
-.transfer-row time {
+.chat-file small {
   color: var(--ink-muted);
-  font-size: 10px;
 }
 .preview-column {
   display: flex;

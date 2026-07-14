@@ -113,11 +113,19 @@ Renderer 不使用 Node 集成，不直接启动进程或访问任意文件。�
 
 PC 启动服务并展示地址与轮换的 6 位配对码。手机输入地址/配对码，服务签发仅展示一次的随机令牌，PC 只保存令牌哈希。之后手机用 Bearer 令牌发送文字/流式文件、读取条目、Range 下载和申请短期预览票据。完整契约见 [TRANSFER_PROTOCOL.md](TRANSFER_PROTOCOL.md)。
 
+PC 与 Android 使用同一条目流渲染聊天式交互，不新增聊天服务器或复制数据模型。可选的
+`textPreview` 只承载最多 500 字符的文字气泡摘要；文件内容和完整文字继续存放在受限
+content 目录，图片缩略图也必须经本地 IPC 或短期预览票据读取。
+
 0.0.1 使用应用 dataRoot 下的 JSON 元数据和独立 content 目录。写入先进入临时文件，大小与 SHA-256 校验成功后才提交内容和元数据；崩溃或超限不能产生完成记录。若未来迁至 SQLite，必须提供一次性、可重试的数据迁移和回滚备份。
 
 ### 朗读
 
 PCbox 的 ReadingService 接收用户选择的旧应用根目录，调用其受控启动/停止入口并轮询健康端点。目标迁移会把 tool/data/model/voice/cache root 与端口改为显式注入；细节见 [READING_AI_TTS_MIGRATION.md](READING_AI_TTS_MIGRATION.md)。
+
+外网开源阅读只复制一条完整 URL。URL 中的 `key` 是从本机管理令牌派生的朗读专用能力，
+服务端只在 `/legado/tts` 验证它；管理 API 仍要求原始 Bearer 令牌。这样兼容开源阅读仅有
+URL 输入框的导入方式，同时避免把管理凭据或请求头配置交给用户复制。
 
 ## 5. 技术方案与替代方案
 

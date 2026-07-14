@@ -29,11 +29,25 @@ describe("v1 protocol schemas", () => {
         name: "message.txt",
         contentType: "text/plain; charset=utf-8",
         sender: "Phone",
+        textPreview: "hello",
         size: 5,
         sha256: "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
         createdAt: "2026-07-12T00:00:00.000Z",
       }).success,
     ).toBe(true);
+    expect(
+      TransferItemSchema.safeParse({
+        id: "46e4533e-8e65-490a-9c54-d3e15d35834a",
+        kind: "text",
+        name: "message.txt",
+        contentType: "text/plain; charset=utf-8",
+        sender: "Phone",
+        textPreview: "x".repeat(501),
+        size: 501,
+        sha256: "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+        createdAt: "2026-07-12T00:00:00.000Z",
+      }).success,
+    ).toBe(false);
   });
 
   it("accepts semantic application versions without coupling the protocol to one release", () => {

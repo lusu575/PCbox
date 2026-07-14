@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import base64
 import hashlib
+import hmac
 import json
 import os
 import re
@@ -19,17 +21,35 @@ class AuthenticationError(PermissionError):
     """Raised when a protected endpoint receives no valid bearer token."""
 
 
+def derive_legado_link_token(token: str) -> str:
+    normalized = (token or "").strip()
+    if not normalized:
+        raise ValueError("A non-empty access token is required")
+    digest = hmac.new(
+        normalized.encode("utf-8"),
+        b"pcbox-legado-link-v1",
+        hashlib.sha256,
+    ).digest()
+    return base64.urlsafe_b64encode(digest).decode("ascii").rstrip("=")
+
+
 class BearerTokenAuth:
     def __init__(self, token: str) -> None:
         normalized = (token or "").strip()
         if not normalized:
             raise ValueError("A non-empty access token is required")
         self._expected = f"Bearer {normalized}"
+        self._expected_legado_link = derive_legado_link_token(normalized)
 
     def require(self, authorization: str | None, **_: Any) -> None:
         candidate = (authorization or "").strip()
         if not secrets.compare_digest(candidate, self._expected):
             raise AuthenticationError("Missing or invalid bearer token")
+
+    def require_legado_link(self, link_token: str | None) -> None:
+        candidate = (link_token or "").strip()
+        if not secrets.compare_digest(candidate, self._expected_legado_link):
+            raise AuthenticationError("Missing or invalid Legado link token")
 
 
 class PrecacheValidationError(ValueError):

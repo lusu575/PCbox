@@ -28,10 +28,7 @@ export function ReadingConnections({ snapshot }: { snapshot?: ReadingSnapshot | 
         <small>点击地址即可复制</small>
       </header>
       <CopyRow label="同一 Wi-Fi · Legado TTS 地址" value={snapshot?.legadoUrl} />
-      <p>
-        外网不能只复制隧道地址；请在下方点击“复制完整开源阅读配置”，它会同时带上朗读接口和
-        Authorization 请求头。
-      </p>
+      <p>同一 Wi-Fi 使用上面的局域网地址；外网请在下方只复制一条外网朗读链接。</p>
     </section>
   );
 }

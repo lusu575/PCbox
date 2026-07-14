@@ -7,7 +7,7 @@ export function useTransferItems() {
   const refresh = useCallback(async () => {
     try {
       const next = await window.pcbox.transfer.list();
-      setItems([...next].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
+      setItems([...next].sort((a, b) => a.createdAt.localeCompare(b.createdAt)));
       setError(undefined);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "互传记录刷新失败");

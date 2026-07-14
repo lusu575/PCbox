@@ -252,6 +252,41 @@ function New-ReadingTtsAuthorizationHeaders {
   return @{ Authorization = "Bearer $AccessToken" }
 }
 
+function Get-ReadingTtsLegadoLinkToken {
+  param(
+    [Parameter(Mandatory = $true)]
+    [string]$AccessToken
+  )
+
+  if ([string]::IsNullOrWhiteSpace($AccessToken)) {
+    throw "The Reading TTS access token is empty."
+  }
+  $hmac = New-Object System.Security.Cryptography.HMACSHA256(
+    ,[System.Text.Encoding]::UTF8.GetBytes($AccessToken.Trim())
+  )
+  try {
+    $digest = $hmac.ComputeHash(
+      [System.Text.Encoding]::UTF8.GetBytes("pcbox-legado-link-v1")
+    )
+  } finally {
+    $hmac.Dispose()
+  }
+  return [Convert]::ToBase64String($digest).TrimEnd("=").Replace("+", "-").Replace("/", "_")
+}
+
+function Get-ReadingTtsLegadoUrl {
+  param(
+    [Parameter(Mandatory = $true)]
+    [string]$BaseUrl,
+
+    [Parameter(Mandatory = $true)]
+    [string]$AccessToken
+  )
+
+  $linkToken = Get-ReadingTtsLegadoLinkToken -AccessToken $AccessToken
+  return "$($BaseUrl.TrimEnd('/'))/legado/tts?stream=1&key=$linkToken&text={{java.encodeURI(speakText)}}"
+}
+
 function Test-ReadingTtsHealth {
   param(
     [Parameter(Mandatory = $true)]
@@ -313,9 +348,10 @@ function Test-ReadingTtsAudio {
     $uri = "$($BaseUrl.TrimEnd('/'))/legado/tts"
     $curlArgs = @("-fsS", "--max-time", $TimeoutSec)
     if ($NoProxy) { $curlArgs += @("--noproxy", "*") }
+    $linkToken = Get-ReadingTtsLegadoLinkToken -AccessToken $AccessToken
     $curlArgs += @(
       "-G",
-      "-H", "Authorization: Bearer $AccessToken",
+      "--data-urlencode", "key=$linkToken",
       "--data-urlencode", "text=PCbox remote audio connectivity test.",
       "--data", "stream=0",
       "-o", $temporary,

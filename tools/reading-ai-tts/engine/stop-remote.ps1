@@ -70,11 +70,8 @@ function Try-MigrateReadingTtsLegacyTunnelState {
     # Remove any legacy query credential while retaining the user's working tunnel URLs.
     $baseUrl = ([string]$legacyRemoteState.baseUrl).TrimEnd('/')
     if ($baseUrl) {
-      $legadoUrl = [string]$legacyRemoteState.legadoUrl
-      $queryCredentialPattern = '[?&]' + 'token='
-      if ([string]::IsNullOrWhiteSpace($legadoUrl) -or $legadoUrl -match $queryCredentialPattern) {
-        $legadoUrl = "$baseUrl/legado/tts?stream=1&text={{java.encodeURI(speakText)}}"
-      }
+      $accessToken = Initialize-ReadingTtsAccessToken
+      $legadoUrl = Get-ReadingTtsLegadoUrl -BaseUrl $baseUrl -AccessToken $accessToken
       $safeRemoteState = [ordered]@{
         mode = [string]$legacyRemoteState.mode
         baseUrl = $baseUrl

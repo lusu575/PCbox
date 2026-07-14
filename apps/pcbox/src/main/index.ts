@@ -39,7 +39,7 @@ app
         return {
           bodyText: document.body.innerText,
           brandLoaded: image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0,
-          apiReady: typeof window.pcbox?.reading?.copyLegadoConfig === 'function'
+          apiReady: typeof window.pcbox?.reading?.copyLegadoUrl === 'function'
         };
       })()`)) as { bodyText: string; brandLoaded: boolean; apiReady: boolean };
       if (!renderer.brandLoaded) throw new Error("Packaged brand icon did not load.");

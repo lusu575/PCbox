@@ -18,7 +18,7 @@ export function registerAppIpc(runtime: AppRuntime, version: string) {
   ipcMain.handle("reading:configure-fixed-remote", (_event, hostname: string, token: string) =>
     runtime.reading.configureFixedRemote(hostname, token),
   );
-  ipcMain.handle("reading:copy-legado-config", async () => {
-    clipboard.writeText(await runtime.reading.legadoConfig());
+  ipcMain.handle("reading:copy-legado-url", async () => {
+    clipboard.writeText(await runtime.reading.legadoUrl());
   });
 }
